@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>台北車站 Y・Z・K・M 地下街完整互動地圖</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,sans-serif;background:#f9f7f4;color:#222;padding:10px}
+.wrap{max-width:860px;margin:0 auto}
+h1{font-size:16px;font-weight:700;margin-bottom:10px;color:#222}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tab{padding:6px 14px;border-radius:20px;border:1px solid #ccc;cursor:pointer;font-size:13px;color:#555;background:#fff;transition:all .15s;white-space:nowrap}
+.tab.active{background:#222;color:#fff;border-color:transparent}
+.panel{display:none}.panel.show{display:block}
+.infobox{margin-top:8px;padding:8px 12px;border-radius:8px;border:1px solid #e0ddd5;background:#fff;font-size:12.5px;color:#555;min-height:36px;line-height:1.6}
+.infobox strong{color:#222;font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+.leg{display:flex;align-items:center;gap:4px;font-size:11px;color:#666}
+.dot{width:10px;height:10px;border-radius:2px;flex-shrink:0}
+svg{display:block;width:100%}
+.nd{cursor:pointer}.nd:hover rect,.nd:hover circle{opacity:.78}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>🗺 台北車站 Y・Z・K・M 四區完整互動地圖</h1>
+<div class="tabs">
+  <div class="tab active" onclick="go('ov')">📍 四區綜覽</div>
+  <div class="tab" onclick="go('m')">🟡 M區 捷運出口</div>
+  <div class="tab" onclick="go('y')">🟣 Y區 台北地下街</div>
+  <div class="tab" onclick="go('z')">🔵 Z區 站前地下街</div>
+  <div class="tab" onclick="go('k')">🌿 K區 東森廣場</div>
+</div>
+<div id="ib" class="infobox">👆 點擊出口號碼查看詳細位置說明</div>
+
+<!-- ======= OVERVIEW ======= -->
+<div class="panel show" id="panel-ov">
+<svg viewBox="0 0 820 620">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+
+<!-- === 市民大道（北側道路）=== -->
+<rect x="0" y="84" width="820" height="30" fill="#d8d6cc" opacity=".45"/>
+<text font-size="11" x="410" y="103" text-anchor="middle" fill="#888">市民大道一段（鄭州路）</text>
+
+<!-- === Y區 bar === -->
+<rect x="8" y="58" width="804" height="34" rx="5" fill="#EDE9FE" opacity=".82" stroke="#7C3AED" stroke-width="1.2"/>
+<text font-size="12" font-weight="700" x="410" y="79" text-anchor="middle" fill="#3B0764">Y區 台北地下街（825公尺）  北門站 ←——————————————————————→ 台北車站</text>
+
+<!-- Y north exits -->
+<g class="nd" onclick="si('Y28★北門站','地下街最西端，捷運北門站直連，設電梯。')"><rect x="12" y="38" width="30" height="18" rx="3" fill="#4C1D95"/><text font-size="10" x="27" y="51" text-anchor="middle" fill="white">Y28★</text></g>
+<g class="nd" onclick="si('Y25','塔城街西，近北門站。')"><rect x="48" y="38" width="24" height="18" rx="3" fill="#7C3AED"/><text font-size="10" x="60" y="51" text-anchor="middle" fill="white">Y25</text></g>
+<g class="nd" onclick="si('Y23','動漫公仔電玩區（台北秋葉原）。')"><rect x="78" y="38" width="24" height="18" rx="3" fill="#7C3AED"/><text font-size="10" x="90" y="51" text-anchor="middle" fill="white">Y23</text></g>
+<g class="nd" onclick="si('Y17','塔城街東北，地下街中後段。')"><rect x="116" y="38" width="24" height="18" rx="3" fill="#7C3AED"/><text font-size="10" x="128" y="51" text-anchor="middle" fill="white">Y17</text></g>
+<g class="nd" onclick="si('Y15','太原路西，服飾動漫集中。')"><rect x="158" y="38" width="24" height="18" rx="3" fill="#7C3AED"/><text font-size="10" x="170" y="51" text-anchor="middle" fill="white">Y15</text></g>
+<g class="nd" onclick="si('Y13★','太原路西，機場捷運A1最近，設電梯。')"><rect x="196" y="38" width="30" height="18" rx="3" fill="#4C1D95"/><text font-size="10" x="211" y="51" text-anchor="middle" fill="white">Y13★</text></g>
+<g class="nd" onclick="si('Y9','太原路東北，電動步道附近。')"><rect x="240" y="38" width="24" height="18" rx="3" fill="#7C3AED"/><text font-size="10" x="252" y="51" text-anchor="middle" fill="white">Y9</text></g>
+<g class="nd" onclick="si('Y7','延平北路一段北側。')"><rect x="282" y="38" width="24" height="18" rx="3" fill="#7C3AED"/><text font-size="10" x="294" y="51" text-anchor="middle" fill="white">Y7</text></g>
+<g class="nd" onclick="si('Y5','承德路東，京站B1直入口。')"><rect x="332" y="38" width="24" height="18" rx="3" fill="#7C3AED"/><text font-size="10" x="344" y="51" text-anchor="middle" fill="white">Y5</text></g>
+<g class="nd" onclick="si('Y3','承德路，京站B2入口。')"><rect x="370" y="38" width="24" height="18" rx="3" fill="#7C3AED"/><text font-size="10" x="382" y="51" text-anchor="middle" fill="white">Y3</text></g>
+<g class="nd" onclick="si('Y1','公園路/市民大道東端，近捷運M1。')"><rect x="420" y="38" width="24" height="18" rx="3" fill="#7C3AED"/><text font-size="10" x="432" y="51" text-anchor="middle" fill="white">Y1</text></g>
+
+<!-- Y south exits -->
+<g class="nd" onclick="si('Y26','地下街西端南側，近北門站。')"><rect x="12" y="98" width="24" height="18" rx="3" fill="#7C3AED"/><text font-size="10" x="24" y="111" text-anchor="middle" fill="white">Y26</text></g>
+<g class="nd" onclick="si('Y24','設無障礙電梯（Y24U）。')"><rect x="42" y="98" width="24" height="18" rx="3" fill="#7C3AED"/><text font-size="10" x="54" y="111" text-anchor="middle" fill="white">Y24</text></g>
+<g class="nd" onclick="si('Y22','塔城街西南，動漫電玩商家。')"><rect x="72" y="98" width="24" height="18" rx="3" fill="#7C3AED"/><text font-size="10" x="84" y="111" text-anchor="middle" fill="white">Y22</text></g>
+<g class="nd" onclick="si('Y20','設無障礙電梯（Y20U）。')"><rect x="102" y="98" width="24" height="18" rx="3" fill="#7C3AED"/><text font-size="10" x="114" y="111" text-anchor="middle" fill="white">Y20</text></g>
+<g class="nd" onclick="si('Y18','塔城街東南，動漫區起點。')"><rect x="134" y="98" width="24" height="18" rx="3" fill="#7C3AED"/><text font-size="10" x="146" y="111" text-anchor="middle" fill="white">Y18</text></g>
+<g class="nd" onclick="si('Y16','設無障礙電梯（Y16U）太原路西南。')"><rect x="168" y="98" width="24" height="18" rx="3" fill="#7C3AED"/><text font-size="10" x="180" y="111" text-anchor="middle" fill="white">Y16</text></g>
+<g class="nd" onclick="si('Y12★','機場捷運A1正西側，攜行李者最方便，設電梯。')"><rect x="202" y="98" width="30" height="18" rx="3" fill="#4C1D95"/><text font-size="10" x="217" y="111" text-anchor="middle" fill="white">Y12★</text></g>
+<g class="nd" onclick="si('Y10','太原路南側，連通台北車站B1。')"><rect x="242" y="98" width="24" height="18" rx="3" fill="#7C3AED"/><text font-size="10" x="254" y="111" text-anchor="middle" fill="white">Y10</text></g>
+<g class="nd" onclick="si('Y8','延平北路一段南側。')"><rect x="280" y="98" width="24" height="18" rx="3" fill="#7C3AED"/><text font-size="10" x="292" y="111" text-anchor="middle" fill="white">Y8</text></g>
+<g class="nd" onclick="si('Y6','承德路東側南面，車站北廣場西側。')"><rect x="324" y="98" width="24" height="18" rx="3" fill="#7C3AED"/><text font-size="10" x="336" y="111" text-anchor="middle" fill="white">Y6</text></g>
+<g class="nd" onclick="si('Y4','承德路南側，可達京站B2。')"><rect x="364" y="98" width="24" height="18" rx="3" fill="#7C3AED"/><text font-size="10" x="376" y="111" text-anchor="middle" fill="white">Y4</text></g>
+<g class="nd" onclick="si('Y2','公園路東端南側，最靠車站，連通M2。')"><rect x="404" y="98" width="24" height="18" rx="3" fill="#7C3AED"/><text font-size="10" x="416" y="111" text-anchor="middle" fill="white">Y2</text></g>
+
+<!-- === 台北車站 主體 === -->
+<rect x="270" y="122" width="360" height="120" rx="8" fill="#E6F1FB" stroke="#378ADD" stroke-width="1.5"/>
+<text font-size="14" font-weight="700" x="450" y="150" text-anchor="middle" fill="#042C53">台北車站主體</text>
+<text font-size="11" x="450" y="168" text-anchor="middle" fill="#185FA5">1F 大廳　B1 台鐵/高鐵穿堂</text>
+<text font-size="11" x="450" y="184" text-anchor="middle" fill="#185FA5">B2 板南線　B3 淡水信義線　B4 月台</text>
+<text font-size="11" x="450" y="200" text-anchor="middle" fill="#378ADD">🚂 台鐵  🚄 高鐵  🚇 捷運  ✈️ 機場線</text>
+
+<!-- M exits on station -->
+<!-- north side M1 M2 -->
+<g class="nd" onclick="si('M1出口','市民大道北側西端（國光客運前）。B3淡水信義線大廳連通。設電扶梯。往北可達承德路、臺北轉運站方向。')"><rect x="358" y="118" width="30" height="18" rx="3" fill="#F5C800"/><text font-size="11" fill="#1a1a00" x="373" y="131" text-anchor="middle" fill="#1a1000">M1</text></g>
+<g class="nd" onclick="si('M2出口','市民大道北側中西段。B3淡水信義線大廳連通。設無障礙電梯（3號電梯）。飲水機在此附近非付費區。')"><rect x="396" y="118" width="30" height="18" rx="3" fill="#F5C800"/><text font-size="11" x="411" y="131" text-anchor="middle" fill="#1a1000">M2</text></g>
+
+<!-- south side M3~M8 -->
+<g class="nd" onclick="si('M3出口','忠孝西路南側西端，天成飯店前。B2板南線大廳連通。設電扶梯上下。置物櫃在此附近。叫車最推薦出口。')"><rect x="276" y="238" width="28" height="17" rx="2" fill="#F5C800"/><text font-size="10" x="290" y="250" text-anchor="middle" fill="#1a1000">M3</text></g>
+<g class="nd" onclick="si('M4出口★','忠孝西路台北車站南一門前，B2板南線大廳連通。設電扶梯及無障礙電梯（5號電梯）。K區東森廣場主要連通出口。飲水臺設於此出口。')"><rect x="312" y="238" width="28" height="17" rx="2" fill="#C9A200"/><text font-size="10" x="326" y="250" text-anchor="middle" fill="#1a1000">M4★</text></g>
+<g class="nd" onclick="si('M5出口','忠孝西路中段南側。B2板南線大廳連通。最後完工啟用的出口（因站前廣場地下街工程延後）。')"><rect x="348" y="238" width="28" height="17" rx="2" fill="#F5C800"/><text font-size="10" x="362" y="250" text-anchor="middle" fill="#1a1000">M5</text></g>
+<g class="nd" onclick="si('M6出口','忠孝西路1段36號，凱撒飯店旁。B2板南線大廳連通。僅設樓梯（無電扶梯/電梯）。連通Z區Z6方向。')"><rect x="384" y="238" width="28" height="17" rx="2" fill="#F5C800"/><text font-size="10" x="398" y="250" text-anchor="middle" fill="#1a1000">M6</text></g>
+<g class="nd" onclick="si('M7出口','忠孝西路東南段。B2板南線大廳連通。僅設樓梯（無電扶梯/電梯）。詢問處設於近M7。鄰近誠品書店（站前店）。')"><rect x="420" y="238" width="28" height="17" rx="2" fill="#F5C800"/><text font-size="10" x="434" y="250" text-anchor="middle" fill="#1a1000">M7</text></g>
+<g class="nd" onclick="si('M8出口','忠孝西路最東段，公園路口。B2板南線大廳連通。設無障礙電梯（7號電梯B1→B2）。鄰近台大醫院、228公園。詢問處設於近M8。')"><rect x="456" y="238" width="28" height="17" rx="2" fill="#F5C800"/><text font-size="10" x="470" y="250" text-anchor="middle" fill="#1a1000">M8</text></g>
+
+<!-- === K區 === -->
+<rect x="270" y="262" width="360" height="44" rx="5" fill="#99F6E4" opacity=".88" stroke="#0D9488" stroke-width="1.2"/>
+<text font-size="12" font-weight="700" x="450" y="280" text-anchor="middle" fill="#134E4A">K區 東森廣場（台北車站站前廣場 B1）</text>
+<text font-size="10" x="450" y="298" text-anchor="middle" fill="#0D9488">K3 K4 K5 K6 K8 K9 K10 K11 K12　動漫・美食・娛樂　M4直連　11:00–22:00</text>
+
+<!-- K exits -->
+<g class="nd" onclick="si('K12','太原路南端，K區最西側，可連通Y區地下街，Y↔K互通節點。')"><rect x="274" y="310" width="28" height="17" rx="2" fill="#0D9488"/><text font-size="10" x="288" y="322" text-anchor="middle" fill="white">K12</text></g>
+<g class="nd" onclick="si('K11★','K區廣場西側主出口，台北車站南廣場步行即達。')"><rect x="308" y="310" width="30" height="17" rx="2" fill="#115E59"/><text font-size="10" x="323" y="322" text-anchor="middle" fill="white">K11★</text></g>
+<g class="nd" onclick="si('K10★','K區最主要廣場出口，M4出口旁，設公廁。')"><rect x="344" y="310" width="30" height="17" rx="2" fill="#115E59"/><text font-size="10" x="359" y="322" text-anchor="middle" fill="white">K10★</text></g>
+<g class="nd" onclick="si('K9','許昌街東側，往上可達新光三越/Z區方向。')"><rect x="380" y="310" width="26" height="17" rx="2" fill="#0D9488"/><text font-size="10" x="393" y="322" text-anchor="middle" fill="white">K9</text></g>
+<g class="nd" onclick="si('K8','館前路中段，連通Z區站前地下街方向。')"><rect x="412" y="310" width="26" height="17" rx="2" fill="#0D9488"/><text font-size="10" x="425" y="322" text-anchor="middle" fill="white">K8</text></g>
+<g class="nd" onclick="si('K6','忠孝西路/中山南路口，K區東南角。')"><rect x="444" y="310" width="26" height="17" rx="2" fill="#0D9488"/><text font-size="10" x="457" y="322" text-anchor="middle" fill="white">K6</text></g>
+<g class="nd" onclick="si('K5','中山南路口，K區最東端，近228公園。')"><rect x="476" y="310" width="26" height="17" rx="2" fill="#0D9488"/><text font-size="10" x="489" y="322" text-anchor="middle" fill="white">K5</text></g>
+<g class="nd" onclick="si('K4','許昌街南側，沿M4出口指標可達。')"><rect x="508" y="310" width="26" height="17" rx="2" fill="#0D9488"/><text font-size="10" x="521" y="322" text-anchor="middle" fill="white">K4</text></g>
+<g class="nd" onclick="si('K3','館前路西側，鄰近凱撒飯店。')"><rect x="540" y="310" width="26" height="17" rx="2" fill="#0D9488"/><text font-size="10" x="553" y="322" text-anchor="middle" fill="white">K3</text></g>
+
+<!-- === Z區 band === -->
+<rect x="110" y="338" width="600" height="32" rx="5" fill="#DBEAFE" opacity=".85" stroke="#1E3A8A" stroke-width="1.2"/>
+<text font-size="12" font-weight="700" x="410" y="358" text-anchor="middle" fill="#1E3A8A">Z區 站前地下街（343公尺）　重慶南路 ←————————————————→ 南陽街</text>
+<text font-size="10" x="410" y="368" text-anchor="middle" fill="#1E3A8A">11:00–20:00</text>
+
+<!-- 忠孝西路 road -->
+<rect x="0" y="376" width="820" height="28" fill="#d8d6cc" opacity=".45"/>
+<text font-size="11" x="410" y="394" text-anchor="middle" fill="#888">忠孝西路一段</text>
+
+<!-- Z north exits -->
+<g class="nd" onclick="si('Z1','重慶南路/忠孝西路北側，最西端，鄰近書街。')"><rect x="114" y="338" width="22" height="14" rx="2" fill="#2563EB"/><text font-size="10" x="125" y="349" text-anchor="middle" fill="white">Z1</text></g>
+<g class="nd" onclick="si('Z3','博愛路北側，鄰近中山堂。')"><rect x="214" y="338" width="22" height="14" rx="2" fill="#2563EB"/><text font-size="10" x="225" y="349" text-anchor="middle" fill="white">Z3</text></g>
+<g class="nd" onclick="si('Z5','延平南路附近北側，台北車站南廣場周邊。')"><rect x="324" y="338" width="22" height="14" rx="2" fill="#2563EB"/><text font-size="10" x="335" y="349" text-anchor="middle" fill="white">Z5</text></g>
+<g class="nd" onclick="si('Z7','館前路北側，設公廁，鄰近凱撒飯店。')"><rect x="462" y="338" width="22" height="14" rx="2" fill="#2563EB"/><text font-size="10" x="473" y="349" text-anchor="middle" fill="white">Z7</text></g>
+<g class="nd" onclick="si('Z9★','南陽街/忠孝西路口北側，新光三越正前方，設公廁。')"><rect x="590" y="338" width="30" height="14" rx="2" fill="#1E3A8A"/><text font-size="10" x="605" y="349" text-anchor="middle" fill="white">Z9★</text></g>
+<!-- Z south exits -->
+<g class="nd" onclick="si('Z2','重慶南路最西端南側，Z2/Z4間設無障礙電梯。')"><rect x="114" y="356" width="22" height="14" rx="2" fill="#2563EB"/><text font-size="10" x="125" y="367" text-anchor="middle" fill="white">Z2</text></g>
+<g class="nd" onclick="si('Z4','博愛路南側，無障礙電梯在Z2/Z4間，可達新光三越西廣場。')"><rect x="214" y="356" width="22" height="14" rx="2" fill="#2563EB"/><text font-size="10" x="225" y="367" text-anchor="middle" fill="white">Z4</text></g>
+<g class="nd" onclick="si('Z6','延平南路南側，鄰近凱撒飯店，M6出口附近。')"><rect x="324" y="356" width="22" height="14" rx="2" fill="#2563EB"/><text font-size="10" x="335" y="367" text-anchor="middle" fill="white">Z6</text></g>
+<g class="nd" onclick="si('Z8','館前路南側，設無障礙電梯。')"><rect x="462" y="356" width="22" height="14" rx="2" fill="#2563EB"/><text font-size="10" x="473" y="367" text-anchor="middle" fill="white">Z8</text></g>
+<g class="nd" onclick="si('Z10★','南陽街口南側，新光三越南廣場正前方，設無障礙電梯。')"><rect x="584" y="356" width="36" height="14" rx="2" fill="#1E3A8A"/><text font-size="10" x="602" y="367" text-anchor="middle" fill="white">Z10★</text></g>
+
+<!-- POI row -->
+<rect x="8"   y="412" width="96" height="26" rx="3" fill="#CCFBF1" stroke="#0D9488" stroke-width=".7"/>
+<text font-size="10" x="56"  y="424" text-anchor="middle" fill="#0F766E">重慶南路書街</text>
+<text font-size="10" x="56"  y="434" text-anchor="middle" fill="#115E59">Z1/Z2 最近</text>
+<rect x="114" y="412" width="96" height="26" rx="3" fill="#CCFBF1" stroke="#0D9488" stroke-width=".7"/>
+<text font-size="10" x="162" y="424" text-anchor="middle" fill="#0F766E">京站時尚廣場</text>
+<text font-size="10" x="162" y="434" text-anchor="middle" fill="#115E59">Y3/Y4/Y5</text>
+<rect x="220" y="412" width="116" height="26" rx="3" fill="#CCFBF1" stroke="#0D9488" stroke-width=".7"/>
+<text font-size="10" x="278" y="424" text-anchor="middle" fill="#0F766E">✈️ 機場捷運 A1</text>
+<text font-size="10" x="278" y="434" text-anchor="middle" fill="#115E59">Y12★/Y13★ 最近</text>
+<rect x="346" y="412" width="96" height="26" rx="3" fill="#fde8e0" stroke="#F5C800" stroke-width=".7"/>
+<text font-size="10" x="394" y="424" text-anchor="middle" fill="#7b1a1a">凱撒飯店</text>
+<text font-size="10" x="394" y="434" text-anchor="middle" fill="#993322">Z6/Z7/Z8 最近</text>
+<rect x="452" y="412" width="116" height="26" rx="3" fill="#fde8e0" stroke="#F5C800" stroke-width=".7"/>
+<text font-size="10" x="510" y="424" text-anchor="middle" fill="#7b1a1a">新光三越站前店</text>
+<text font-size="10" x="510" y="434" text-anchor="middle" fill="#993322">Z9★/Z10★ 正前</text>
+<rect x="578" y="412" width="106" height="26" rx="3" fill="#e8e0f5" stroke="#6c4aab" stroke-width=".7"/>
+<text font-size="10" x="631" y="424" text-anchor="middle" fill="#3a2070">捷運北門站</text>
+<text font-size="10" x="631" y="434" text-anchor="middle" fill="#3a2070">Y28★ 直連</text>
+<rect x="694" y="412" width="116" height="26" rx="3" fill="#e8e0f5" stroke="#6c4aab" stroke-width=".7"/>
+<text font-size="10" x="752" y="424" text-anchor="middle" fill="#3a2070">台大醫院/228公園</text>
+<text font-size="10" x="752" y="434" text-anchor="middle" fill="#3a2070">M8/K5/K6 最近</text>
+
+<!-- Summary -->
+<rect x="8" y="448" width="804" height="82" rx="6" fill="#fff" stroke="#e0ddd5" stroke-width="1"/>
+<text font-size="12" font-weight="700" x="410" y="466" text-anchor="middle" fill="#222">四區總覽比較</text>
+<text font-size="11" x="410" y="482" text-anchor="middle" fill="#444">🟡 M區（捷運出口）：8個出口（M1–M8），M1/M2在市民大道北側，M3–M8在忠孝西路南側，由西往東排列。M4★為K區主連通口。</text>
+<text font-size="11" x="410" y="498" text-anchor="middle" fill="#444">🟣 Y區（台北地下街）：市民大道地下，825公尺，28個出口，11:00–22:00，動漫/服飾/美食，北門站↔台北車站。</text>
+<text font-size="11" x="410" y="514" text-anchor="middle" fill="#444">🔵 Z區（站前地下街）：忠孝西路地下，343公尺，10個出口，11:00–20:00，精品/服飾，重慶南路↔南陽街。</text>
+<text font-size="11" x="410" y="530" text-anchor="middle" fill="#444">🌿 K區（東森廣場）：台北車站站前廣場B1，9個出口，11:00–22:00，動漫/美食/娛樂，M4直連。</text>
+</svg>
+</div>
+
+<!-- ======= M ZONE ======= -->
+<div class="panel" id="panel-m">
+<svg viewBox="0 0 820 540">
+<text font-size="15" font-weight="700" x="410" y="22" text-anchor="middle" fill="#222">M區 台北捷運台北車站出口（M1–M8）</text>
+
+<!-- Station block center -->
+<rect x="200" y="200" width="420" height="130" rx="10" fill="#E6F1FB" stroke="#378ADD" stroke-width="1.5"/>
+<text font-size="14" font-weight="700" x="410" y="228" text-anchor="middle" fill="#042C53">台北車站主體（台鐵・高鐵共用站體）</text>
+<text font-size="11" x="410" y="247" text-anchor="middle" fill="#185FA5">1F 大廳（長149m × 寬110m）</text>
+<text font-size="11" x="410" y="264" text-anchor="middle" fill="#185FA5">B1 台鐵/高鐵穿堂　B2 板南線大廳　B3 淡水信義線大廳　B4 月台</text>
+<text font-size="11" x="410" y="281" text-anchor="middle" fill="#185FA5">地上6層・地下4層　長149m・寬110m・高48m</text>
+<text font-size="11" x="410" y="298" text-anchor="middle" fill="#185FA5">南側：南一門、南二門、南三門（忠孝西路側）</text>
+<text font-size="11" x="410" y="316" text-anchor="middle" fill="#185FA5">北側：北一門、北二門（市民大道側）</text>
+
+<!-- 市民大道 north road -->
+<rect x="0" y="154" width="820" height="34" fill="#d8d6cc" opacity=".5"/>
+<text font-size="12" font-weight="600" x="410" y="176" text-anchor="middle" fill="#666">市民大道一段（北側）</text>
+
+<!-- 忠孝西路 south road -->
+<rect x="0" y="342" width="820" height="34" fill="#d8d6cc" opacity=".5"/>
+<text font-size="12" font-weight="600" x="410" y="364" text-anchor="middle" fill="#666">忠孝西路一段（南側）</text>
+
+<!-- 承德路 left label -->
+<text font-size="11" x="18" y="270" text-anchor="start" fill="#aaa">承德路 ←</text>
+<!-- 公園路 right label -->
+<text font-size="11" x="800" y="270" text-anchor="end" fill="#aaa">→ 公園路</text>
+
+<!-- ====== M1 ====== -->
+<g class="nd" onclick="si('M1出口 — 詳細','【方向】市民大道北側西端\n【所在樓層】地面層（1F）↔ B3淡水信義線大廳\n【設施】電扶梯（上下）\n【附近】國光客運台北車站大廳、台北轉運站入口、公車站\n【特色】往承德路/重慶北路/北投方向的常用出口\n【連通】B3淡水信義線大廳（飲水機設在M1/M2附近非付費區）')">
+  <rect x="260" y="96" width="54" height="52" rx="6" fill="#F5C800" stroke="#C9A200" stroke-width="1"/>
+  <text font-size="13" font-weight="700" x="287" y="120" text-anchor="middle" fill="#1a1000">M1</text>
+  <text font-size="9" x="287" y="138" text-anchor="middle" fill="#5a4000">市民大道西</text>
+  <line x1="287" y1="148" x2="287" y2="152" stroke="#F5C800" stroke-width="1.5" marker-end="url(#ar)"/>
+</g>
+
+<!-- ====== M2 ====== -->
+<g class="nd" onclick="si('M2出口 — 詳細','【方向】市民大道北側，M1東方約50公尺\n【所在樓層】地面層（1F）↔ B3淡水信義線大廳\n【設施】電扶梯 + 無障礙電梯（3號電梯：地面層↔B3淡水信義線大廳北處）\n【附近】國光客運台北車站B棟入口、公車站\n【特色】無障礙友善出口，輪椅/嬰兒車推薦使用\n【連通】B3淡水信義線大廳（飲水機在附近）')">
+  <rect x="330" y="96" width="54" height="52" rx="6" fill="#F5C800" stroke="#C9A200" stroke-width="1"/>
+  <text font-size="13" font-weight="700" x="357" y="120" text-anchor="middle" fill="#1a1000">M2</text>
+  <text font-size="9" x="357" y="138" text-anchor="middle" fill="#5a4000">市民大道中</text>
+  <line x1="357" y1="148" x2="357" y2="152" stroke="#F5C800" stroke-width="1.5" marker-end="url(#ar)"/>
+</g>
+
+<!-- ====== M3 ====== -->
+<g class="nd" onclick="si('M3出口 — 詳細','【方向】忠孝西路南側最西端\n【所在樓層】地面層（1F）↔ B2板南線大廳\n【設施】電扶梯（上下）\n【附近】天成飯店、台北車站南一門對面\n【特色】叫車/計程車最推薦出口（在地人首選），置物櫃設於此出口旁及往台鐵無障礙坡道旁\n【連通】B2板南線大廳，往台鐵穿堂B1可走斜坡道進入車站')">
+  <rect x="204" y="388" width="54" height="52" rx="6" fill="#F5C800" stroke="#C9A200" stroke-width="1"/>
+  <text font-size="13" font-weight="700" x="231" y="412" text-anchor="middle" fill="#1a1000">M3</text>
+  <text font-size="9" x="231" y="430" text-anchor="middle" fill="#5a4000">天成飯店前</text>
+  <line x1="231" y1="388" x2="231" y2="344" stroke="#F5C800" stroke-width="1.5" marker-end="url(#ar)"/>
+</g>
+
+<!-- ====== M4 ====== -->
+<g class="nd" onclick="si('M4出口★ — 詳細','【方向】忠孝西路，台北車站南一門正前方\n【所在樓層】地面層（1F）↔ B1（4號電梯：B1→B2）↔ B2板南線大廳\n【設施】電扶梯 + 無障礙電梯（5號電梯：忠孝西路地面↔B1層）+ 4號電梯（B1↔B2）\n【附近】台北車站南一門、K區東森廣場直連入口\n【特色】K區地下街主要連通出口，電梯完整，攜帶行李推薦\n【連通】B2板南線大廳、K區B1東森廣場（右手邊即是）\n【飲水臺】出口M4設有飲水臺')">
+  <rect x="276" y="388" width="62" height="52" rx="6" fill="#C9A200" stroke="#C9A200" stroke-width="1.5"/>
+  <text font-size="13" font-weight="700" x="307" y="410" text-anchor="middle" fill="#1a1000">M4 ★</text>
+  <text font-size="9" x="307" y="428" text-anchor="middle" fill="#5a4000">南一門・K區主入口</text>
+  <text font-size="8" x="307" y="438" text-anchor="middle" fill="#5a4000">電梯完整</text>
+  <line x1="307" y1="388" x2="307" y2="344" stroke="#C9A200" stroke-width="1.8" marker-end="url(#ar)"/>
+</g>
+
+<!-- ====== M5 ====== -->
+<g class="nd" onclick="si('M5出口 — 詳細','【方向】忠孝西路中段南側\n【所在樓層】地面層（1F）↔ B2板南線大廳\n【設施】電扶梯\n【附近】台北車站南一門與南二門之間的廣場\n【特色】最後完工啟用的出口，因站前廣場地下街（K區）工程而延後開放\n【連通】B2板南線大廳，4號電梯在M4/M5中間（B1↔B2）')">
+  <rect x="356" y="388" width="54" height="52" rx="6" fill="#F5C800" stroke="#C9A200" stroke-width="1"/>
+  <text font-size="13" font-weight="700" x="383" y="412" text-anchor="middle" fill="#1a1000">M5</text>
+  <text font-size="9" x="383" y="430" text-anchor="middle" fill="#5a4000">忠孝西路中段</text>
+  <line x1="383" y1="388" x2="383" y2="344" stroke="#F5C800" stroke-width="1.5" marker-end="url(#ar)"/>
+</g>
+
+<!-- ====== M6 ====== -->
+<g class="nd" onclick="si('M6出口 — 詳細','【方向】忠孝西路1段36號，凱撒飯店旁\n【所在樓層】地面層（1F）↔ B2板南線大廳\n【設施】僅樓梯（無電扶梯、無電梯）\n【附近】凱撒飯店、Z區Z6出口附近\n【特色】最早啟用時先與壽德大樓連通，後再與凱撒飯店連通\n【注意】無電扶梯，攜帶大型行李不便，建議改走M4或M5')">
+  <rect x="428" y="388" width="54" height="52" rx="6" fill="#F5C800" stroke="#C9A200" stroke-width="1"/>
+  <text font-size="13" font-weight="700" x="455" y="412" text-anchor="middle" fill="#1a1000">M6</text>
+  <text font-size="9" x="455" y="430" text-anchor="middle" fill="#5a4000">凱撒飯店旁</text>
+  <text font-size="8" x="455" y="440" text-anchor="middle" fill="#5a4000">僅樓梯</text>
+  <line x1="455" y1="388" x2="455" y2="344" stroke="#F5C800" stroke-width="1.5" marker-end="url(#ar)"/>
+</g>
+
+<!-- ====== M7 ====== -->
+<g class="nd" onclick="si('M7出口 — 詳細','【方向】忠孝西路東南段\n【所在樓層】地面層（1F）↔ B2板南線大廳（走樓梯進入穿堂層後，左轉走商店街可到達驗票口）\n【設施】僅樓梯（無電扶梯、無電梯）\n【附近】誠品書店（站前店）、詢問處設於近M7/M8\n【注意】無電扶梯，攜帶行李不便\n【特色】進入後馬上可看到驗票口，接板南線很快')">
+  <rect x="500" y="388" width="54" height="52" rx="6" fill="#F5C800" stroke="#C9A200" stroke-width="1"/>
+  <text font-size="13" font-weight="700" x="527" y="412" text-anchor="middle" fill="#1a1000">M7</text>
+  <text font-size="9" x="527" y="430" text-anchor="middle" fill="#5a4000">誠品書店前</text>
+  <text font-size="8" x="527" y="440" text-anchor="middle" fill="#5a4000">僅樓梯</text>
+  <line x1="527" y1="388" x2="527" y2="344" stroke="#F5C800" stroke-width="1.5" marker-end="url(#ar)"/>
+</g>
+
+<!-- ====== M8 ====== -->
+<g class="nd" onclick="si('M8出口 — 詳細','【方向】忠孝西路最東端，公園路口\n【所在樓層】地面層（1F）↔ B1（7號電梯：B1誠品書店↔B2板南線大廳東側）\n【設施】電扶梯 + 無障礙電梯（7號電梯：B1→B2板南線大廳東側）\n【附近】台大醫院捷運站（相鄰）、二二八和平紀念公園、公園路1號廣場\n【特色】台大醫院就醫者常用，也是往228公園、總統府方向最近出口\n【連通】B2板南線大廳東側、台大醫院站相鄰')">
+  <rect x="572" y="388" width="62" height="52" rx="6" fill="#F5C800" stroke="#C9A200" stroke-width="1.5"/>
+  <text font-size="13" font-weight="700" x="603" y="410" text-anchor="middle" fill="#1a1000">M8 ★</text>
+  <text font-size="9" x="603" y="428" text-anchor="middle" fill="#5a4000">公園路・台大醫院</text>
+  <text font-size="8" x="603" y="438" text-anchor="middle" fill="#5a4000">設無障礙電梯</text>
+  <line x1="603" y1="388" x2="603" y2="344" stroke="#F5C800" stroke-width="1.8" marker-end="url(#ar)"/>
+</g>
+
+<!-- Elevator summary -->
+<rect x="8" y="456" width="804" height="72" rx="6" fill="#fff" stroke="#e0ddd5"/>
+<text font-size="12" font-weight="700" x="410" y="474" text-anchor="middle" fill="#222">無障礙電梯總表</text>
+<text font-size="11" x="410" y="490" text-anchor="middle" fill="#444">1號電梯：B2板南線大廳中央偏北 ↕ B4淡水信義線2號月台南側</text>
+<text font-size="11" x="410" y="506" text-anchor="middle" fill="#444">2號電梯：B3淡水信義線大廳中央 ↕ B4月台中央　　3號電梯：地面層（M1/M2中間）↕ B3淡水信義線大廳北</text>
+<text font-size="11" x="410" y="522" text-anchor="middle" fill="#444">4號電梯：B1（M4/M5中間）↕ B2板南線大廳西側　　5號電梯：M4地面 ↕ B1　　6號電梯：B2板南線大廳中央 ↕ B3板南線月台　　7號電梯：B1誠品 ↕ B2板南線大廳東側（M8側）</text>
+</svg>
+</div>
+
+<!-- ======= Y ZONE ======= -->
+<div class="panel" id="panel-y">
+<svg viewBox="0 0 820 520">
+<text font-size="15" font-weight="700" x="410" y="20" text-anchor="middle" fill="#222">Y區 台北地下街（Taipei City Mall）</text>
+<rect x="0" y="215" width="820" height="68" fill="#d8d6cc" opacity=".4"/>
+<rect x="0" y="222" width="820" height="52" rx="6" fill="#EDE9FE" opacity=".72" stroke="#7C3AED" stroke-width="1.2"/>
+<text font-size="13" font-weight="700" x="410" y="252" text-anchor="middle" fill="#3B0764">市民大道一段（鄭州路）地下　全長 825 公尺</text>
+<text font-size="11" x="28" y="268" fill="#3B0764">← 東（台北車站）</text>
+<text font-size="11" x="660" y="268" fill="#3B0764">西（北門站）→</text>
+
+<text font-size="10" x="70"  y="207" text-anchor="middle" fill="#888">公園路</text>
+<text font-size="10" x="180" y="207" text-anchor="middle" fill="#888">承德路</text>
+<text font-size="10" x="295" y="207" text-anchor="middle" fill="#888">延平北路</text>
+<text font-size="10" x="410" y="207" text-anchor="middle" fill="#888">太原路</text>
+<text font-size="10" x="535" y="207" text-anchor="middle" fill="#888">塔城街</text>
+<text font-size="10" x="680" y="207" text-anchor="middle" fill="#888">塔城街西/北門</text>
+<line x1="70"  y1="212" x2="70"  y2="280" stroke="#ccc" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="180" y1="212" x2="180" y2="280" stroke="#ccc" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="295" y1="212" x2="295" y2="280" stroke="#ccc" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="410" y1="212" x2="410" y2="280" stroke="#ccc" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="535" y1="212" x2="535" y2="280" stroke="#ccc" stroke-width="1" stroke-dasharray="3 3"/>
+
+<!-- N exits -->
+<g class="nd" onclick="si('Y1','公園路/市民大道東端北側，最靠台北車站，連通捷運M1方向。')"><rect x="46" y="182" width="28" height="20" rx="3" fill="#7C3AED"/><text font-size="11" x="60" y="196" text-anchor="middle" fill="white">Y1</text></g>
+<g class="nd" onclick="si('Y3','承德路北側，可進入京站時尚廣場B2。')"><rect x="152" y="182" width="28" height="20" rx="3" fill="#7C3AED"/><text font-size="11" x="166" y="196" text-anchor="middle" fill="white">Y3</text></g>
+<g class="nd" onclick="si('Y5','承德路東側，京站時尚廣場B1直入口。')"><rect x="200" y="182" width="28" height="20" rx="3" fill="#7C3AED"/><text font-size="11" x="214" y="196" text-anchor="middle" fill="white">Y5</text></g>
+<g class="nd" onclick="si('Y7','延平北路一段北側，往承德路/鄭州路方向。')"><rect x="262" y="182" width="28" height="20" rx="3" fill="#7C3AED"/><text font-size="11" x="276" y="196" text-anchor="middle" fill="white">Y7</text></g>
+<g class="nd" onclick="si('Y9','太原路東北，電動步道起點附近。')"><rect x="372" y="182" width="28" height="20" rx="3" fill="#7C3AED"/><text font-size="11" x="386" y="196" text-anchor="middle" fill="white">Y9</text></g>
+<g class="nd" onclick="si('Y13★（機場線）','太原路西北，機場捷運A1台北站最近出口，設電梯，攜行李者推薦。')"><rect x="424" y="182" width="36" height="20" rx="3" fill="#4C1D95"/><text font-size="11" x="442" y="196" text-anchor="middle" fill="white">Y13★</text></g>
+<g class="nd" onclick="si('Y15','太原路西側，服飾動漫商店集中。')"><rect x="474" y="182" width="28" height="20" rx="3" fill="#7C3AED"/><text font-size="11" x="488" y="196" text-anchor="middle" fill="white">Y15</text></g>
+<g class="nd" onclick="si('Y17','塔城街東北，地下街中後段。')"><rect x="520" y="182" width="28" height="20" rx="3" fill="#7C3AED"/><text font-size="11" x="534" y="196" text-anchor="middle" fill="white">Y17</text></g>
+<g class="nd" onclick="si('Y23','塔城街西北，動漫公仔轉蛋（台北秋葉原）。')"><rect x="572" y="182" width="28" height="20" rx="3" fill="#7C3AED"/><text font-size="11" x="586" y="196" text-anchor="middle" fill="white">Y23</text></g>
+<g class="nd" onclick="si('Y25','塔城街西，近北門站，地下街後段。')"><rect x="614" y="182" width="28" height="20" rx="3" fill="#7C3AED"/><text font-size="11" x="628" y="196" text-anchor="middle" fill="white">Y25</text></g>
+<g class="nd" onclick="si('Y27','地下街西端，塔城街西北。')"><rect x="654" y="182" width="28" height="20" rx="3" fill="#7C3AED"/><text font-size="11" x="668" y="196" text-anchor="middle" fill="white">Y27</text></g>
+<g class="nd" onclick="si('Y28★（北門站）','地下街最西端終點，捷運北門站直連，設電梯。')"><rect x="696" y="182" width="36" height="20" rx="3" fill="#4C1D95"/><text font-size="11" x="714" y="196" text-anchor="middle" fill="white">Y28★</text></g>
+
+<!-- S exits -->
+<g class="nd" onclick="si('Y2','公園路東端南側，最靠台北車站北廣場，連通捷運M2。')"><rect x="46" y="285" width="28" height="20" rx="3" fill="#7C3AED"/><text font-size="11" x="60" y="299" text-anchor="middle" fill="white">Y2</text></g>
+<g class="nd" onclick="si('Y4','承德路南側，可達京站B2入口。')"><rect x="152" y="285" width="28" height="20" rx="3" fill="#7C3AED"/><text font-size="11" x="166" y="299" text-anchor="middle" fill="white">Y4</text></g>
+<g class="nd" onclick="si('Y6','承德路東側南面，台北車站北廣場西側通道。')"><rect x="200" y="285" width="28" height="20" rx="3" fill="#7C3AED"/><text font-size="11" x="214" y="299" text-anchor="middle" fill="white">Y6</text></g>
+<g class="nd" onclick="si('Y8','延平北路一段南側，往台北車站B1方向。')"><rect x="262" y="285" width="28" height="20" rx="3" fill="#7C3AED"/><text font-size="11" x="276" y="299" text-anchor="middle" fill="white">Y8</text></g>
+<g class="nd" onclick="si('Y10','太原路南側，連通台北車站B1，最近南側入口。')"><rect x="372" y="285" width="28" height="20" rx="3" fill="#7C3AED"/><text font-size="11" x="386" y="299" text-anchor="middle" fill="white">Y10</text></g>
+<g class="nd" onclick="si('Y12★（機場線）','機場捷運A1台北站正西側，攜行李者最方便，設電梯，步行約5分鐘。')"><rect x="416" y="285" width="36" height="20" rx="3" fill="#4C1D95"/><text font-size="11" x="434" y="299" text-anchor="middle" fill="white">Y12★</text></g>
+<g class="nd" onclick="si('Y16','太原路西南，設無障礙電梯（Y16U）。')"><rect x="474" y="285" width="28" height="20" rx="3" fill="#7C3AED"/><text font-size="11" x="488" y="299" text-anchor="middle" fill="white">Y16</text></g>
+<g class="nd" onclick="si('Y18','塔城街東南，動漫區起點。')"><rect x="520" y="285" width="28" height="20" rx="3" fill="#7C3AED"/><text font-size="11" x="534" y="299" text-anchor="middle" fill="white">Y18</text></g>
+<g class="nd" onclick="si('Y20','設無障礙電梯（Y20U）。')"><rect x="558" y="285" width="28" height="20" rx="3" fill="#7C3AED"/><text font-size="11" x="572" y="299" text-anchor="middle" fill="white">Y20</text></g>
+<g class="nd" onclick="si('Y22','塔城街西南，動漫電玩商家聚集。')"><rect x="596" y="285" width="28" height="20" rx="3" fill="#7C3AED"/><text font-size="11" x="610" y="299" text-anchor="middle" fill="white">Y22</text></g>
+<g class="nd" onclick="si('Y24','設無障礙電梯（Y24U），近北門站。')"><rect x="636" y="285" width="28" height="20" rx="3" fill="#7C3AED"/><text font-size="11" x="650" y="299" text-anchor="middle" fill="white">Y24</text></g>
+<g class="nd" onclick="si('Y26','地下街西端南側，近北門站捷運連通道。')"><rect x="676" y="285" width="28" height="20" rx="3" fill="#7C3AED"/><text font-size="11" x="690" y="299" text-anchor="middle" fill="white">Y26</text></g>
+
+<!-- Zone tags -->
+<rect x="8"   y="320" width="145" height="26" rx="3" fill="#EDE9FE" opacity=".5" stroke="#7C3AED" stroke-width=".5"/>
+<text font-size="10" x="80"  y="333" text-anchor="middle" fill="#3B0764">美食・服飾区（東段 Y1–Y8）</text>
+<rect x="162" y="320" width="145" height="26" rx="3" fill="#EDE9FE" opacity=".5" stroke="#7C3AED" stroke-width=".5"/>
+<text font-size="10" x="234" y="333" text-anchor="middle" fill="#3B0764">百貨・機場 中東段（Y9–Y16）</text>
+<rect x="316" y="320" width="145" height="26" rx="3" fill="#EDE9FE" opacity=".5" stroke="#7C3AED" stroke-width=".5"/>
+<text font-size="10" x="388" y="333" text-anchor="middle" fill="#3B0764">電子・雜貨（中西段 Y17–Y20）</text>
+<rect x="470" y="320" width="200" height="26" rx="3" fill="#EDE9FE" opacity=".5" stroke="#7C3AED" stroke-width=".5"/>
+<text font-size="10" x="570" y="333" text-anchor="middle" fill="#3B0764">動漫・公仔・電玩（秋葉原 Y21–Y28）</text>
+
+<!-- POI -->
+<rect x="8"   y="358" width="108" height="26" rx="3" fill="#e8e0f5" stroke="#6c4aab" stroke-width=".7"/>
+<text font-size="10" x="62"  y="370" text-anchor="middle" fill="#3a2070">捷運台北站 Y1/Y2</text>
+<rect x="126" y="358" width="108" height="26" rx="3" fill="#CCFBF1" stroke="#0D9488" stroke-width=".7"/>
+<text font-size="10" x="180" y="370" text-anchor="middle" fill="#0F766E">京站廣場 Y3–Y6</text>
+<rect x="244" y="358" width="120" height="26" rx="3" fill="#CCFBF1" stroke="#0D9488" stroke-width=".7"/>
+<text font-size="10" x="304" y="370" text-anchor="middle" fill="#0F766E">✈️ 機場捷運A1 Y12/Y13</text>
+<rect x="374" y="358" width="108" height="26" rx="3" fill="#EDE9FE" stroke="#7C3AED" stroke-width=".7"/>
+<text font-size="10" x="428" y="370" text-anchor="middle" fill="#3B0764">動漫秋葉原 Y20–Y28</text>
+<rect x="492" y="358" width="108" height="26" rx="3" fill="#e8e0f5" stroke="#6c4aab" stroke-width=".7"/>
+<text font-size="10" x="546" y="370" text-anchor="middle" fill="#3a2070">捷運北門站 Y28★</text>
+
+<rect x="8" y="396" width="804" height="46" rx="5" fill="#fff" stroke="#e0ddd5"/>
+<text font-size="11" x="410" y="413" text-anchor="middle" fill="#444">全長 825公尺　出口 28個（Y1–Y28）　奇數=北側・偶數=南側・由東(Y1/Y2)至西(Y27/Y28)編號</text>
+<text font-size="11" x="410" y="430" text-anchor="middle" fill="#444">營業：11:00–22:00（全年）　無障礙電梯：Y12U Y13U Y16U Y20U Y24U　B2停車場約400位</text>
+</svg>
+</div>
+
+<!-- ======= Z ZONE ======= -->
+<div class="panel" id="panel-z">
+<svg viewBox="0 0 820 440">
+<text font-size="15" font-weight="700" x="410" y="20" text-anchor="middle" fill="#222">Z區 站前地下街（Station Front Metro Mall）</text>
+<rect x="60" y="172" width="700" height="66" fill="#d8d6cc" opacity=".4"/>
+<rect x="60" y="178" width="700" height="52" rx="6" fill="#DBEAFE" opacity=".8" stroke="#1E3A8A" stroke-width="1.2"/>
+<text font-size="13" font-weight="700" x="410" y="207" text-anchor="middle" fill="#1E3A8A">忠孝西路一段地下　全長 343 公尺</text>
+<text font-size="11" x="410" y="224" text-anchor="middle" fill="#1E3A8A">← 西（重慶南路）　　　　　　　　東（南陽街）→</text>
+<text font-size="10" x="94"  y="165" text-anchor="middle" fill="#888">重慶南路</text>
+<text font-size="10" x="216" y="165" text-anchor="middle" fill="#888">博愛路</text>
+<text font-size="10" x="354" y="165" text-anchor="middle" fill="#888">延平南路</text>
+<text font-size="10" x="506" y="165" text-anchor="middle" fill="#888">館前路</text>
+<text font-size="10" x="660" y="165" text-anchor="middle" fill="#888">南陽街</text>
+<line x1="94"  y1="170" x2="94"  y2="246" stroke="#ccc" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="216" y1="170" x2="216" y2="246" stroke="#ccc" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="354" y1="170" x2="354" y2="246" stroke="#ccc" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="506" y1="170" x2="506" y2="246" stroke="#ccc" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="660" y1="170" x2="660" y2="246" stroke="#ccc" stroke-width="1" stroke-dasharray="3 3"/>
+
+<!-- N -->
+<g class="nd" onclick="si('Z1','重慶南路/忠孝西路口北側，最西端，鄰近重慶南路書街。')"><rect x="68" y="140" width="30" height="22" rx="3" fill="#2563EB"/><text font-size="11" x="83" y="155" text-anchor="middle" fill="white">Z1</text></g>
+<g class="nd" onclick="si('Z3','博愛路/忠孝西路北側，鄰近中山堂。')"><rect x="194" y="140" width="30" height="22" rx="3" fill="#2563EB"/><text font-size="11" x="209" y="155" text-anchor="middle" fill="white">Z3</text></g>
+<g class="nd" onclick="si('Z5','延平南路附近北側，台北車站南廣場周邊。')"><rect x="332" y="140" width="30" height="22" rx="3" fill="#2563EB"/><text font-size="11" x="347" y="155" text-anchor="middle" fill="white">Z5</text></g>
+<g class="nd" onclick="si('Z7','館前路北側，設公廁，鄰近凱撒飯店。')"><rect x="484" y="140" width="30" height="22" rx="3" fill="#2563EB"/><text font-size="11" x="499" y="155" text-anchor="middle" fill="white">Z7</text></g>
+<g class="nd" onclick="si('Z9★','南陽街/忠孝西路口北側，最東端，新光三越台北站前店正前方，設公廁。')"><rect x="636" y="140" width="38" height="22" rx="3" fill="#1E3A8A"/><text font-size="11" x="655" y="155" text-anchor="middle" fill="white">Z9★</text></g>
+<!-- S -->
+<g class="nd" onclick="si('Z2','重慶南路南側最西端，Z2/Z4間設無障礙電梯。')"><rect x="68" y="246" width="30" height="22" rx="3" fill="#2563EB"/><text font-size="11" x="83" y="261" text-anchor="middle" fill="white">Z2</text></g>
+<g class="nd" onclick="si('Z4','博愛路南側，Z2/Z4間無障礙電梯，可達新光三越西廣場。')"><rect x="194" y="246" width="30" height="22" rx="3" fill="#2563EB"/><text font-size="11" x="209" y="261" text-anchor="middle" fill="white">Z4</text></g>
+<g class="nd" onclick="si('Z6','延平南路南側，鄰近凱撒飯店，M6出口附近。')"><rect x="332" y="246" width="30" height="22" rx="3" fill="#2563EB"/><text font-size="11" x="347" y="261" text-anchor="middle" fill="white">Z6</text></g>
+<g class="nd" onclick="si('Z8','館前路南側，設無障礙電梯，鄰近凱撒飯店東側。')"><rect x="484" y="246" width="30" height="22" rx="3" fill="#2563EB"/><text font-size="11" x="499" y="261" text-anchor="middle" fill="white">Z8</text></g>
+<g class="nd" onclick="si('Z10★','南陽街口南側，最東端，新光三越南廣場正前方，設無障礙電梯。')"><rect x="630" y="246" width="44" height="22" rx="3" fill="#1E3A8A"/><text font-size="11" x="652" y="261" text-anchor="middle" fill="white">Z10★</text></g>
+
+<rect x="48"  y="284" width="116" height="28" rx="3" fill="#CCFBF1" stroke="#0D9488" stroke-width=".7"/>
+<text font-size="10" x="106" y="297" text-anchor="middle" fill="#0F766E">重慶南路書街</text>
+<text font-size="10" x="106" y="308" text-anchor="middle" fill="#115E59">Z1/Z2 最近</text>
+<rect x="180" y="284" width="116" height="28" rx="3" fill="#CCFBF1" stroke="#0D9488" stroke-width=".7"/>
+<text font-size="10" x="238" y="297" text-anchor="middle" fill="#0F766E">中山堂廣場</text>
+<text font-size="10" x="238" y="308" text-anchor="middle" fill="#115E59">Z3/Z4 步行約3分</text>
+<rect x="312" y="284" width="116" height="28" rx="3" fill="#fde8e0" stroke="#F5C800" stroke-width=".7"/>
+<text font-size="10" x="370" y="297" text-anchor="middle" fill="#7b1a1a">凱撒飯店</text>
+<text font-size="10" x="370" y="308" text-anchor="middle" fill="#993322">Z6/Z7/Z8 最近</text>
+<rect x="444" y="284" width="130" height="28" rx="3" fill="#fde8e0" stroke="#F5C800" stroke-width=".7"/>
+<text font-size="10" x="509" y="297" text-anchor="middle" fill="#7b1a1a">新光三越站前店</text>
+<text font-size="10" x="509" y="308" text-anchor="middle" fill="#993322">Z9★/Z10★ 正前方</text>
+<rect x="590" y="284" width="130" height="28" rx="3" fill="#e8e0f5" stroke="#6c4aab" stroke-width=".7"/>
+<text font-size="10" x="655" y="297" text-anchor="middle" fill="#3a2070">台北車站 M5–M8</text>
+<text font-size="10" x="655" y="308" text-anchor="middle" fill="#3a2070">Z5/Z6 最連通</text>
+
+<rect x="48" y="326" width="724" height="58" rx="5" fill="#fff" stroke="#e0ddd5"/>
+<text font-size="11" x="410" y="344" text-anchor="middle" fill="#444">全長 343公尺　出口 10個（Z1–Z10）　奇數=北側・偶數=南側・由西(Z1/Z2)至東(Z9/Z10)編號</text>
+<text font-size="11" x="410" y="360" text-anchor="middle" fill="#444">營業：11:00–20:00　無障礙電梯：Z2/Z4中間・Z8附近・Z10附近 共3座　公廁：東側(Z7/Z9附近)・西側(Z1/Z2附近)</text>
+<text font-size="11" x="410" y="376" text-anchor="middle" fill="#444">商業定位：精品・服飾・美食・數位　互通：K8/K9↔K區（站前廣場方向）</text>
+</svg>
+</div>
+
+<!-- ======= K ZONE ======= -->
+<div class="panel" id="panel-k">
+<svg viewBox="0 0 820 460">
+<text font-size="15" font-weight="700" x="410" y="20" text-anchor="middle" fill="#222">K區 東森廣場台北車站（前誠品站前店）</text>
+<rect x="0" y="32" width="820" height="20" fill="#d8d6cc" opacity=".4"/>
+<text font-size="11" x="410" y="46" text-anchor="middle" fill="#888">忠孝西路一段（北側）</text>
+<rect x="230" y="52" width="360" height="36" rx="6" fill="#E6F1FB" stroke="#378ADD" stroke-width="1"/>
+<text font-size="12" font-weight="700" x="410" y="68" text-anchor="middle" fill="#042C53">台北車站 B1 穿堂層</text>
+<text font-size="11" x="410" y="82" text-anchor="middle" fill="#185FA5">跟 M4★ 或「忠孝西路」標示走即抵達K區</text>
+<line x1="360" y1="88" x2="360" y2="102" stroke="#0D9488" stroke-width="1.5" marker-end="url(#ark)"/>
+<line x1="460" y1="88" x2="460" y2="102" stroke="#0D9488" stroke-width="1.5" marker-end="url(#ark)"/>
+<defs><marker id="ark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#0D9488" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+
+<rect x="80" y="102" width="660" height="130" rx="10" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.5"/>
+<text font-size="14" font-weight="700" x="410" y="126" text-anchor="middle" fill="#134E4A">K區 東森廣場（B1 地下一樓）</text>
+<text font-size="11" x="410" y="143" text-anchor="middle" fill="#115E59">台北市中正區忠孝西路一段47號 B1　　電話：02-23812766</text>
+<rect x="96"  y="152" width="170" height="50" rx="5" fill="#99F6E4" stroke="#0D9488" stroke-width=".8"/>
+<text font-size="12" font-weight="600" x="181" y="172" text-anchor="middle" fill="#134E4A">動漫・電競区</text>
+<text font-size="10" x="181" y="190" text-anchor="middle" fill="#115E59">公仔・轉蛋・電玩・手遊</text>
+<rect x="280" y="152" width="170" height="50" rx="5" fill="#5EEAD4" stroke="#0D9488" stroke-width=".8"/>
+<text font-size="12" font-weight="600" x="365" y="172" text-anchor="middle" fill="#134E4A">美食廣場</text>
+<text font-size="10" x="365" y="190" text-anchor="middle" fill="#0F766E">多元美食・輕食・飲料</text>
+<rect x="464" y="152" width="170" height="50" rx="5" fill="#F0FDFA" stroke="#639922" stroke-width=".8"/>
+<text font-size="12" font-weight="600" x="549" y="172" text-anchor="middle" fill="#134E4A">娛樂・活動廣場</text>
+<text font-size="10" x="549" y="190" text-anchor="middle" fill="#0D9488">展覽・表演・6處廣場</text>
+
+<text font-size="11" x="90" y="250" fill="#666">北側出口（近車站/M4方向）：</text>
+<g class="nd" onclick="si('K10★（廣場主出口）','K區最主要廣場出口，台北車站B1南廣場直走可到，設公廁，M4出口旁。')"><rect x="88" y="256" width="40" height="22" rx="3" fill="#115E59"/><text font-size="11" x="108" y="271" text-anchor="middle" fill="white">K10★</text></g>
+<g class="nd" onclick="si('K11★（廣場主出口）','K區廣場西側主出口，台北車站南廣場步行即達，外來訪客最常用。')"><rect x="136" y="256" width="40" height="22" rx="3" fill="#115E59"/><text font-size="11" x="156" y="271" text-anchor="middle" fill="white">K11★</text></g>
+<g class="nd" onclick="si('K12','太原路南端，K區最西側，可連通Y區台北地下街，Y↔K互通節點。')"><rect x="184" y="256" width="30" height="22" rx="3" fill="#0D9488"/><text font-size="11" x="199" y="271" text-anchor="middle" fill="white">K12</text></g>
+
+<text font-size="11" x="90" y="298" fill="#666">南側/東側出口（近忠孝西路方向）：</text>
+<g class="nd" onclick="si('K3','館前路西側，鄰近凱撒飯店，從忠孝西路地面（館前路口）步行進入。')"><rect x="88" y="304" width="30" height="22" rx="3" fill="#0D9488"/><text font-size="11" x="103" y="319" text-anchor="middle" fill="white">K3</text></g>
+<g class="nd" onclick="si('K4','許昌街南側，沿M4出口指標即可到達。')"><rect x="126" y="304" width="30" height="22" rx="3" fill="#0D9488"/><text font-size="11" x="141" y="319" text-anchor="middle" fill="white">K4</text></g>
+<g class="nd" onclick="si('K5','中山南路口，K區最東端，步行至二二八公園約3分鐘。')"><rect x="164" y="304" width="30" height="22" rx="3" fill="#0D9488"/><text font-size="11" x="179" y="319" text-anchor="middle" fill="white">K5</text></g>
+<g class="nd" onclick="si('K6','忠孝西路/中山南路口，K區東南角出口。')"><rect x="202" y="304" width="30" height="22" rx="3" fill="#0D9488"/><text font-size="11" x="217" y="319" text-anchor="middle" fill="white">K6</text></g>
+<g class="nd" onclick="si('K8','館前路中段，可達忠孝西路南商圈，連通Z區方向。')"><rect x="240" y="304" width="30" height="22" rx="3" fill="#0D9488"/><text font-size="11" x="255" y="319" text-anchor="middle" fill="white">K8</text></g>
+<g class="nd" onclick="si('K9','許昌街東側，往上可達新光三越/Z區方向。')"><rect x="278" y="304" width="30" height="22" rx="3" fill="#0D9488"/><text font-size="11" x="293" y="319" text-anchor="middle" fill="white">K9</text></g>
+
+<rect x="460" y="256" width="260" height="70" rx="6" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1"/>
+<text font-size="12" font-weight="700" x="590" y="276" text-anchor="middle" fill="#3B0764">主要捷運連通出口</text>
+<text font-size="11" x="590" y="294" text-anchor="middle" fill="#4C1D95">捷運 M4★ 出口</text>
+<text font-size="11" x="590" y="310" text-anchor="middle" fill="#4C1D95">板南線/淡水線皆可，跟M4標示走</text>
+<text font-size="11" x="590" y="325" text-anchor="middle" fill="#4C1D95">抵達B1後右手邊即K區入口</text>
+
+<rect x="80" y="344" width="660" height="88" rx="6" fill="#fff" stroke="#e0ddd5"/>
+<text font-size="12" font-weight="700" x="410" y="362" text-anchor="middle" fill="#222">K區 完整資訊</text>
+<text font-size="11" x="410" y="378" text-anchor="middle" fill="#444">地址：台北市中正區忠孝西路一段47號B1　出口共9個：K3 K4 K5 K6 K8 K9 K10 K11 K12</text>
+<text font-size="11" x="410" y="394" text-anchor="middle" fill="#444">營業時間：11:00–22:00（全年無休）　經營：東森得易購股份有限公司（2023年4月1日起）</text>
+<text font-size="11" x="410" y="410" text-anchor="middle" fill="#444">沿革：2005年台北新世界購物中心 → 2011年誠品站前店 → 2023年4月1日 東森廣場台北車站</text>
+<text font-size="11" x="410" y="426" text-anchor="middle" fill="#444">互通：K12 ↔ Y區　　K8/K9 ↔ Z區　　K10/K11 ↔ 台北車站B1直連　　M4★ ↔ K區主入口</text>
+</svg>
+</div>
+
+<div class="legend">
+  <div class="leg"><div class="dot" style="background:#F5C800"></div>M區捷運出口 M1–M8</div>
+  <div class="leg"><div class="dot" style="background:#C9A200"></div>M4★/M8★ 重要出口（設無障礙電梯）</div>
+  <div class="leg"><div class="dot" style="background:#7C3AED"></div>Y區出口（奇=北，偶=南）</div>
+  <div class="leg"><div class="dot" style="background:#4C1D95"></div>Y區★重要出口</div>
+  <div class="leg"><div class="dot" style="background:#2563EB"></div>Z區出口（奇=北，偶=南）</div>
+  <div class="leg"><div class="dot" style="background:#1E3A8A"></div>Z區★重要出口</div>
+  <div class="leg"><div class="dot" style="background:#0D9488"></div>K區出口</div>
+  <div class="leg"><div class="dot" style="background:#115E59"></div>K區★廣場主出口</div>
+</div>
+</div>
+
+<script>
+function go(id){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('show'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('panel-'+id).classList.add('show');
+  event.target.classList.add('active');
+  document.getElementById('ib').innerHTML='👆 點擊出口號碼查看詳細位置說明';
+}
+function si(name,desc){
+  document.getElementById('ib').innerHTML='<strong>'+name.split('\n')[0]+'：</strong>'+desc.replace(/\n/g,'　');
+}
+</script>
+</div>
+</body>
+</html>
